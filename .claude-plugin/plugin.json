@@ -1,0 +1,10 @@
+{
+  "name": "beyond-prototype-skill",
+  "version": "1.0.0",
+  "description": "Production engineering gates for mobile and app development: memory lifecycle, edge cases, accessibility, security, and UX state completeness.",
+  "skills": [
+    {
+      "path": "skills/beyond-prototype/SKILL.md"
+    }
+  ]
+}
