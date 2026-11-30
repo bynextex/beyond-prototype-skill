@@ -55,8 +55,6 @@ bynextex/beyond-prototype-skill
 
 Then install **beyond-prototype-skill** from the marketplace list.
 
-> **Submitting to Anthropic Plugin Directory:** Set **Repository** to `https://github.com/bynextex/beyond-prototype-skill` and **Plugin path** to `plugin`.
-
 #### 2. Claude Code
 
 **Option A: Plugin Marketplace (recommended)**
@@ -151,8 +149,6 @@ bynextex/beyond-prototype-skill
 ```
 
 *(Tam URL gerekirse `https://github.com/bynextex/beyond-prototype-skill.git` adresini kullanin.)*
-
-> **Anthropic Plugin Directory gonderimi icin:** **Depo** alanina `https://github.com/bynextex/beyond-prototype-skill`, **Plugin path** alanina `plugin` yazin.
 
 #### 2. Claude Code
 
