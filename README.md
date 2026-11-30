@@ -11,7 +11,7 @@ AI ile uretilmis prototiplerin urun olarak gonderilmesini engelleyen mobil ve uy
 
 ### The Problem
 
-Generating a working prototype in 10 minutes is not product engineering. What keeps a real app alive in production is memory management, edge-case handling, accessibility, a consistent design system, security audits, and UX state architecture. As code generation gets easier, engineering discipline and refined design craft become more valuable than ever.
+Most AI-generated apps look complete during a quick simulator walkthrough, then fall apart the moment real users open them on slow networks, low-end phones, or screen readers. Unclosed listeners drain memory, unguarded taps trigger duplicate submissions, tokens end up in plain storage, and screens freeze whenever an API stalls. Writing syntax is cheap now; shipping software that holds up under real traffic and real hands is the actual craft.
 
 ### What This Skill Does
 
@@ -79,7 +79,7 @@ python -m unittest discover -s tests -v
 
 ### Sorun
 
-Yapay zeka ile 10 dakikada prototip uretmek "urun gelistirmek" saniliyor. Oysa gercek bir mobil uygulamayi ayakta tutan sey arka plandaki bellek yonetimi, uc durum senaryolari, erisilebilirlik, tutarli bir tasarim sistemi, guvenlik denetimi ve kullanici deneyimi (UX) mimarisidir. Kod uretmek kolaylastikca, muhendislik disiplini ve rafine tasarim zevki her zamankinden daha degerli hale geldi.
+Yapay zekanin cikardigi kodlar gelistirici ekraninda sorunsuz gorunse de gercek kullanici cihazinda, yavas aglarda veya ekran okuyucularda ilk dakikadan acik verir. Temizlenmeyen dinleyiciler bellegi sisirir, cift tiklama korumasi olmayan formlar mukerrer kayit uretir, gizli anahtarlar duz metin depolamada kalir ve internet koptugunda arayuz kilitlenir. Artik kod satiri yazdirmak kolay; asil farki yaratan sey, uygulamayi gercek dunya kosullarinda saglam tutan muhendislik refleksleri ve tasarim butunlugudur.
 
 ### Ne Yapar
 
