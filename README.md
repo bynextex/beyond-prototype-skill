@@ -41,7 +41,7 @@ Deep reference guides with concrete anti-patterns and fixes for:
 
 ### Install
 
-Choose your tool below. Each command works standalone.
+Choose your tool below.
 
 #### 1. Claude Desktop (Plugins UI)
 
@@ -54,6 +54,8 @@ bynextex/beyond-prototype-skill
 *(If your client requires a full URL, use `https://github.com/bynextex/beyond-prototype-skill.git`)*
 
 Then install **beyond-prototype-skill** from the marketplace list.
+
+> **Submitting to Anthropic Plugin Directory:** Set **Repository** to `https://github.com/bynextex/beyond-prototype-skill` and **Plugin path** to `plugin`.
 
 #### 2. Claude Code
 
@@ -81,28 +83,23 @@ Add as a project rule (`.cursor/rules/beyond-prototype.mdc`):
 mkdir -p .cursor/rules && curl -fsSL https://raw.githubusercontent.com/bynextex/beyond-prototype-skill/main/.cursor/rules/beyond-prototype.mdc -o .cursor/rules/beyond-prototype.mdc
 ```
 
-Or install as a personal skill:
-```bash
-curl -fsSL https://raw.githubusercontent.com/bynextex/beyond-prototype-skill/main/install.sh | bash -s -- "$HOME/.cursor/skills"
-```
-
 #### 4. Antigravity
 
 **macOS / Linux:**
 ```bash
-curl -fsSL https://raw.githubusercontent.com/bynextex/beyond-prototype-skill/main/install.sh | bash
+git clone --depth 1 https://github.com/bynextex/beyond-prototype-skill.git /tmp/bp-skill && bash /tmp/bp-skill/install.sh && rm -rf /tmp/bp-skill
 ```
 
 **Windows (PowerShell):**
 ```powershell
-irm https://raw.githubusercontent.com/bynextex/beyond-prototype-skill/main/install.ps1 | iex
+git clone --depth 1 https://github.com/bynextex/beyond-prototype-skill.git "$env:TEMP\bp-skill"; & "$env:TEMP\bp-skill\install.ps1"; Remove-Item -Recurse -Force "$env:TEMP\bp-skill"
 ```
 
 #### 5. Codex (OpenAI Codex CLI)
 
 **Global skill (`~/.codex/skills`):**
 ```bash
-curl -fsSL https://raw.githubusercontent.com/bynextex/beyond-prototype-skill/main/install.sh | bash -s -- "$HOME/.codex/skills"
+git clone --depth 1 https://github.com/bynextex/beyond-prototype-skill.git /tmp/bp-skill && bash /tmp/bp-skill/install.sh "$HOME/.codex/skills" && rm -rf /tmp/bp-skill
 ```
 
 **Per-project `AGENTS.md`:**
@@ -145,33 +142,27 @@ AI kodlama ajaniniza (Claude Desktop, Claude Code, Cursor, Antigravity, Codex) 3
 
 ### Kurulum
 
-Kullandiginiz araca gore asagidaki tek satirlik komutu calistirin veya kopyalayin:
-
 #### 1. Claude Desktop (Masaustu Uygulamasi)
 
-**Eklentiler -> Ekle -> Pazar yeri ekle** penceresini acip asagidaki degeri yapistirin:
+**Eklentiler -> Ekle -> Pazar yeri ekle** penceresini acip su degeri yapistirin:
 
 ```text
 bynextex/beyond-prototype-skill
 ```
 
-*(Tam URL gerekirse `https://github.com/bynextex/beyond-prototype-skill.git` adresini girin.)*
+*(Tam URL gerekirse `https://github.com/bynextex/beyond-prototype-skill.git` adresini kullanin.)*
+
+> **Anthropic Plugin Directory gonderimi icin:** **Depo** alanina `https://github.com/bynextex/beyond-prototype-skill`, **Plugin path** alanina `plugin` yazin.
 
 #### 2. Claude Code
 
-Pazar yerini ekleyin:
 ```text
 /plugin marketplace add bynextex/beyond-prototype-skill
-```
-
-Ardindan eklentiyi kurun:
-```text
 /plugin install beyond-prototype-skill@beyond-prototype
 ```
 
 #### 3. Cursor
 
-Proje kurali olarak eklemek icin:
 ```bash
 mkdir -p .cursor/rules && curl -fsSL https://raw.githubusercontent.com/bynextex/beyond-prototype-skill/main/.cursor/rules/beyond-prototype.mdc -o .cursor/rules/beyond-prototype.mdc
 ```
@@ -180,18 +171,18 @@ mkdir -p .cursor/rules && curl -fsSL https://raw.githubusercontent.com/bynextex/
 
 **macOS / Linux:**
 ```bash
-curl -fsSL https://raw.githubusercontent.com/bynextex/beyond-prototype-skill/main/install.sh | bash
+git clone --depth 1 https://github.com/bynextex/beyond-prototype-skill.git /tmp/bp-skill && bash /tmp/bp-skill/install.sh && rm -rf /tmp/bp-skill
 ```
 
 **Windows (PowerShell):**
 ```powershell
-irm https://raw.githubusercontent.com/bynextex/beyond-prototype-skill/main/install.ps1 | iex
+git clone --depth 1 https://github.com/bynextex/beyond-prototype-skill.git "$env:TEMP\bp-skill"; & "$env:TEMP\bp-skill\install.ps1"; Remove-Item -Recurse -Force "$env:TEMP\bp-skill"
 ```
 
 #### 5. Codex (OpenAI Codex CLI)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/bynextex/beyond-prototype-skill/main/install.sh | bash -s -- "$HOME/.codex/skills"
+git clone --depth 1 https://github.com/bynextex/beyond-prototype-skill.git /tmp/bp-skill && bash /tmp/bp-skill/install.sh "$HOME/.codex/skills" && rm -rf /tmp/bp-skill
 ```
 
 ### Statik Denetim Tarayicisi
@@ -200,28 +191,26 @@ curl -fsSL https://raw.githubusercontent.com/bynextex/beyond-prototype-skill/mai
 python scripts/audit_prototype.py ./benim-uygulamam
 ```
 
-Tespit eder: Sabit kodlanmis gizli anahtarlar, bos catch bloklari, sihirli renk degerleri, temizlenmemis dinleyiciler ve eksik erisilebilirlik nitelikleri.
-
 ## Structure / Proje Yapisi
 
 ```text
 beyond-prototype-skill/
-├── .claude-plugin/           # Claude Desktop & Claude Code marketplace/plugin manifests
+├── .claude-plugin/
+│   └── marketplace.json      # Marketplace manifest (points to ./plugin)
+├── plugin/                   # Clean directory-compliant Claude plugin root
+│   ├── .claude-plugin/
+│   │   ├── plugin.json
+│   │   └── icon.png          # 512x512 square PNG icon
+│   ├── skills/beyond-prototype/
+│   │   ├── SKILL.md
+│   │   └── references/
+│   ├── LICENSE
+│   └── README.md
 ├── .cursor/rules/            # Cursor alwaysApply rule (.mdc)
 ├── .github/workflows/ci.yml  # GitHub Actions CI
-├── skills/beyond-prototype/
-│   ├── SKILL.md              # Core 3-phase production gate (<160 lines)
-│   └── references/
-│       ├── memory-lifecycle.md
-│       ├── edge-case-matrix.md
-│       ├── a11y-ux-design.md
-│       └── security-audit.md
-├── scripts/
-│   ├── audit_prototype.py    # Static scanner for vibe-coding red flags
-│   └── validate_skill.py     # SKILL.md & plugin manifest validator
-├── tests/
-│   └── test_audit_prototype.py
-├── AGENTS.md / CLAUDE.md     # Root instruction files for Codex & Claude Code
+├── scripts/                  # Audit scanner and repo validator
+├── tests/                    # Unit tests
+├── AGENTS.md / CLAUDE.md     # Root instruction files
 ├── install.sh / install.ps1  # Cross-platform installers
 ├── LICENSE
 └── README.md

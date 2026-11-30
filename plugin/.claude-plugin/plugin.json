@@ -6,6 +6,7 @@
     "name": "bynextex"
   },
   "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": [
     "mobile",
     "production",

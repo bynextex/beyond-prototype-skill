@@ -10,7 +10,7 @@ try {
   Write-Host "Cloning beyond-prototype-skill..."
   git clone --depth 1 $RepoUrl $TmpDir | Out-Null
 
-  $src = Join-Path $TmpDir "skills\beyond-prototype"
+  $src = Join-Path $TmpDir "plugin\skills\beyond-prototype"
   $dest = Join-Path $TargetDir "beyond-prototype"
 
   if (Test-Path $dest) { Remove-Item -Recurse -Force $dest }

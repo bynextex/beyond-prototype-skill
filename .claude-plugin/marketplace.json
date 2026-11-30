@@ -1,6 +1,5 @@
 {
   "name": "beyond-prototype",
-  "id": "beyond-prototype",
   "owner": {
     "name": "bynextex"
   },
@@ -11,8 +10,8 @@
   "plugins": [
     {
       "name": "beyond-prototype-skill",
-      "source": "./",
-      "description": "Stop shipping prototypes disguised as products. Enforces UX state completeness, memory lifecycle cleanup, edge-case coverage, accessibility, and security audits.",
+      "source": "./plugin",
+      "description": "Enforces UX state completeness, memory lifecycle cleanup, edge-case coverage, accessibility, and security audits.",
       "version": "1.0.0",
       "author": {
         "name": "bynextex"

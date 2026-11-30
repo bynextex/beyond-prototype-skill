@@ -10,7 +10,7 @@ trap 'rm -rf "$TMP_DIR"' EXIT
 echo "Cloning beyond-prototype-skill..."
 git clone --depth 1 "$REPO_URL" "$TMP_DIR/repo" >/dev/null 2>&1
 
-SKILL_SRC="$TMP_DIR/repo/skills/beyond-prototype"
+SKILL_SRC="$TMP_DIR/repo/plugin/skills/beyond-prototype"
 DEST="$TARGET_DIR/beyond-prototype"
 
 mkdir -p "$DEST"
