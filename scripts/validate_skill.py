@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Validate SKILL.md structure, frontmatter, line budget, and reference links."""
+"""Validate SKILL.md structure, plugin manifests, line budget, and reference links."""
 
+import json
 from pathlib import Path
 import re
 import sys
@@ -8,6 +9,8 @@ import sys
 ROOT = Path(__file__).resolve().parent.parent
 SKILL_FILE = ROOT / "skills" / "beyond-prototype" / "SKILL.md"
 REFS_DIR = ROOT / "skills" / "beyond-prototype" / "references"
+PLUGIN_JSON = ROOT / ".claude-plugin" / "plugin.json"
+MARKETPLACE_JSON = ROOT / ".claude-plugin" / "marketplace.json"
 MAX_SKILL_LINES = 180
 
 
@@ -38,13 +41,9 @@ def validate() -> int:
     content = SKILL_FILE.read_text(encoding="utf-8")
     line_count = len(content.splitlines())
 
-    # Check line budget
     if line_count > MAX_SKILL_LINES:
-        errors.append(
-            f"SKILL.md has {line_count} lines (max {MAX_SKILL_LINES})"
-        )
+        errors.append(f"SKILL.md has {line_count} lines (max {MAX_SKILL_LINES})")
 
-    # Check frontmatter
     try:
         meta = parse_frontmatter(content)
         if not meta.get("name"):
@@ -54,22 +53,34 @@ def validate() -> int:
     except ValueError as exc:
         errors.append(str(exc))
 
-    # Check reference links
     ref_links = re.findall(r"\]\((references/[^)]+)\)", content)
     for ref in ref_links:
-        ref_path = SKILL_FILE.parent / ref
-        if not ref_path.is_file():
+        if not (SKILL_FILE.parent / ref).is_file():
             errors.append(f"Broken reference link: {ref}")
 
-    # Check reference directory has files
     if REFS_DIR.is_dir():
         ref_files = list(REFS_DIR.glob("*.md"))
         if len(ref_files) < 3:
-            errors.append(
-                f"Expected at least 3 reference files, found {len(ref_files)}"
-            )
+            errors.append(f"Expected at least 3 reference files, found {len(ref_files)}")
     else:
         errors.append(f"References directory not found: {REFS_DIR}")
+
+    # Validate .claude-plugin manifests
+    for manifest_path, required_keys in [
+        (PLUGIN_JSON, ("name", "version", "skills")),
+        (MARKETPLACE_JSON, ("name", "owner", "plugins")),
+    ]:
+        if not manifest_path.is_file():
+            errors.append(f"Missing plugin manifest: {manifest_path}")
+            continue
+        try:
+            data = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            errors.append(f"Invalid JSON in {manifest_path}: {exc}")
+            continue
+        for key in required_keys:
+            if not data.get(key):
+                errors.append(f"{manifest_path.name}: missing required key '{key}'")
 
     if errors:
         for err in errors:
@@ -78,7 +89,7 @@ def validate() -> int:
 
     print(
         f"OK: SKILL.md validated ({line_count} lines, "
-        f"{len(ref_links)} reference links, all present)."
+        f"{len(ref_links)} reference links, plugin manifests valid)."
     )
     return 0
 

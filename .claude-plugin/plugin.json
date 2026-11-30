@@ -1,10 +1,20 @@
 {
   "name": "beyond-prototype-skill",
+  "description": "Production engineering gates for mobile and app development: memory lifecycle, edge cases, accessibility, design systems, and security audits.",
   "version": "1.0.0",
-  "description": "Production engineering gates for mobile and app development: memory lifecycle, edge cases, accessibility, security, and UX state completeness.",
+  "author": {
+    "name": "bynextex"
+  },
+  "license": "MIT",
+  "keywords": [
+    "mobile",
+    "production",
+    "accessibility",
+    "security",
+    "ux",
+    "engineering"
+  ],
   "skills": [
-    {
-      "path": "skills/beyond-prototype/SKILL.md"
-    }
+    "./skills/beyond-prototype"
   ]
 }

@@ -1,8 +1,31 @@
 {
-  "name": "Beyond Prototype",
-  "slug": "beyond-prototype-skill",
-  "author": "bynextex",
-  "description": "Stop shipping prototypes disguised as products. Enforces memory lifecycle cleanup, edge-case coverage, accessibility, design-system consistency, security audits, and UX state completeness before any feature ships.",
-  "tags": ["mobile", "production", "accessibility", "security", "ux", "engineering"],
-  "repository": "https://github.com/bynextex/beyond-prototype-skill"
+  "name": "beyond-prototype",
+  "id": "beyond-prototype",
+  "owner": {
+    "name": "bynextex"
+  },
+  "metadata": {
+    "description": "Production engineering gates for mobile and app development: memory lifecycle cleanup, edge cases, accessibility, design system consistency, and security audits.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "beyond-prototype-skill",
+      "source": "./",
+      "description": "Stop shipping prototypes disguised as products. Enforces UX state completeness, memory lifecycle cleanup, edge-case coverage, accessibility, and security audits.",
+      "version": "1.0.0",
+      "author": {
+        "name": "bynextex"
+      },
+      "keywords": [
+        "mobile",
+        "production",
+        "accessibility",
+        "security",
+        "ux",
+        "engineering"
+      ],
+      "category": "development"
+    }
+  ]
 }

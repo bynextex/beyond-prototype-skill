@@ -1,0 +1,32 @@
+---
+description: Production engineering gates for mobile and app development. Enforces UX state completeness, memory lifecycle cleanup, edge-case coverage, accessibility, design-system consistency, and security audits before shipping.
+alwaysApply: true
+---
+
+# Beyond Prototype
+
+Stop shipping prototypes disguised as products. Enforce three engineering gates before any mobile or app feature is marked complete.
+
+## Phase 1: UX State Matrix
+
+Before writing any UI component or async flow, explicitly define all five visual states:
+
+- **Loading**: Skeleton shimmer or spinner with timeout fallback. Never leave a blank screen.
+- **Empty**: Actionable empty state with a clear CTA (not just "No data").
+- **Error**: User-safe message with a retry button. Never leak raw stack traces or codes.
+- **Offline / Stale**: Cached fallback data with a visible staleness indicator.
+- **Success**: Intended rendering tested with real-world text lengths and boundary values.
+
+Use shared design tokens or theme constants for every color, spacing, radius, and font size.
+
+## Phase 2: Five-Pillar Production Audit
+
+1. **Memory & Lifecycle**: Clean up timers, listeners, subscriptions, and streams on unmount/disappear; avoid unbounded lists and retain cycles; handle background/foreground transitions.
+2. **Edge Cases**: Debounce/disable rapid submits; cancel stale requests; test empty/long/special/RTL inputs; handle denied OS permissions cleanly; format dates and currencies via device locale.
+3. **Accessibility**: Minimum 44x44pt (iOS) / 48x48dp (Android) touch targets; semantic labels and roles; WCAG AA contrast; Dynamic Type / font scaling support.
+4. **Security & Privacy**: Zero hardcoded secrets; store tokens in Keychain/Keystore/SecureStore (never plain UserDefaults/SharedPreferences/AsyncStorage); validate deep-link inputs; redact PII from logs.
+5. **Architecture Hygiene**: Keep business logic out of views; no empty `catch {}` blocks; wrap UI sections in error boundaries.
+
+## Phase 3: Verification Loop
+
+Run typechecker, linter, unit tests, and static checks before marking work complete.
