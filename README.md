@@ -5,7 +5,7 @@
 
 Production engineering gates for mobile and app development. Prevents AI-generated prototypes from shipping as finished products by enforcing memory lifecycle cleanup, edge-case coverage, accessibility, design-system consistency, security audits, and UX state completeness.
 
-AI ile uretilmis prototiplerin urun olarak gonderilmesini engelleyen mobil ve uygulama gelistirme icin uretim muhendisligi kontrol noktalari. Bellek yasam dongusu temizligi, uc durum kapsamasi, erisilebilirlik, tasarim sistemi tutarliligi, guvenlik denetimleri ve kullanici deneyimi durum butunlugunu zorunlu kilar.
+AI ile üretilmiş prototiplerin ürün olarak gönderilmesini engelleyen mobil ve uygulama geliştirme için üretim mühendisliği kontrol noktaları. Bellek yaşam döngüsü temizliği, uç durum kapsaması, erişilebilirlik, tasarım sistemi tutarlılığı, güvenlik denetimleri ve kullanıcı deneyimi durum bütünlüğünü zorunlu kılar.
 
 ## English Overview
 
@@ -124,31 +124,31 @@ python -m unittest discover -s tests -v
 
 ---
 
-## Turkce Ozet
+## Türkçe Özet
 
 ### Sorun
 
-Yapay zekanin cikardigi kodlar gelistirici ekraninda sorunsuz gorunse de gercek kullanici cihazinda, yavas aglarda veya ekran okuyucularda ilk dakikadan acik verir. Temizlenmeyen dinleyiciler bellegi sisirir, cift tiklama korumasi olmayan formlar mukerrer kayit uretir, gizli anahtarlar duz metin depolamada kalir ve internet koptugunda arayuz kilitlenir. Artik kod satiri yazdirmak kolay; asil farki yaratan sey, uygulamayi gercek dunya kosullarinda saglam tutan muhendislik refleksleri ve tasarim butunlugudur.
+Yapay zekanın çıkardığı kodlar geliştirici ekranında sorunsuz görünse de gerçek kullanıcı cihazında, yavaş ağlarda veya ekran okuyucularda ilk dakikadan açık verir. Temizlenmeyen dinleyiciler belleği şişirir, çift tıklama koruması olmayan formlar mükerrer kayıt üretir, gizli anahtarlar düz metin depolamada kalır ve internet koptuğunda arayüz kilitlenir. Artık kod satırı yazdırmak kolay; asıl farkı yaratan şey, uygulamayı gerçek dünya koşullarında sağlam tutan mühendislik refleksleri ve tasarım bütünlüğüdür.
 
 ### Ne Yapar
 
-AI kodlama ajaniniza (Claude Desktop, Claude Code, Cursor, Antigravity, Codex) 3 fazli bir uretim kontrol noktasi kurar:
+AI kodlama ajanınıza (Claude Desktop, Claude Code, Cursor, Antigravity, Codex) 3 fazlı bir üretim kontrol noktası kurar:
 
-1. **Faz 1: UX Durum Matrisi** - Her ekranin Yukleniyor, Bos, Hata, Cevrimdisi ve Basarili durumlarini UI kodu yazilmadan once tanimlamasini zorunlu kilar.
-2. **Faz 2: Bes Sutun Denetimi** - Bellek yasam dongusu, uc durumlar, erisilebilirlik, guvenlik ve mimari hijyeni deterministik olarak kontrol eder.
-3. **Faz 3: Dogrulama Dongusu** - Tip denetleyici, linter, testler ve dahili statik tarayiciyi calistirarak sonucu onaylar.
+1. **Faz 1: UX Durum Matrisi** - Her ekranın Yükleniyor, Boş, Hata, Çevrimdışı ve Başarılı durumlarını UI kodu yazılmadan önce tanımlamasını zorunlu kılar.
+2. **Faz 2: Beş Sütun Denetimi** - Bellek yaşam döngüsü, uç durumlar, erişilebilirlik, güvenlik ve mimari hijyeni deterministik olarak kontrol eder.
+3. **Faz 3: Doğrulama Döngüsü** - Tip denetleyici, linter, testler ve dahili statik tarayıcıyı çalıştırarak sonucu onaylar.
 
 ### Kurulum
 
-#### 1. Claude Desktop (Masaustu Uygulamasi)
+#### 1. Claude Desktop (Masaüstü Uygulaması)
 
-**Eklentiler -> Ekle -> Pazar yeri ekle** penceresini acip su degeri yapistirin:
+**Eklentiler -> Ekle -> Pazar yeri ekle** penceresini açıp şu değeri yapıştırın:
 
 ```text
 bynextex/beyond-prototype-skill
 ```
 
-*(Tam URL gerekirse `https://github.com/bynextex/beyond-prototype-skill.git` adresini kullanin.)*
+*(Tam URL gerekirse `https://github.com/bynextex/beyond-prototype-skill.git` adresini kullanın.)*
 
 #### 2. Claude Code
 
@@ -181,13 +181,15 @@ git clone --depth 1 https://github.com/bynextex/beyond-prototype-skill.git "$env
 git clone --depth 1 https://github.com/bynextex/beyond-prototype-skill.git /tmp/bp-skill && bash /tmp/bp-skill/install.sh "$HOME/.codex/skills" && rm -rf /tmp/bp-skill
 ```
 
-### Statik Denetim Tarayicisi
+### Statik Denetim Tarayıcısı
 
 ```bash
 python scripts/audit_prototype.py ./benim-uygulamam
 ```
 
-## Structure / Proje Yapisi
+Tespit eder: Sabit kodlanmış gizli anahtarlar, boş catch blokları, sihirli renk değerleri, temizlenmemiş dinleyiciler ve eksik erişilebilirlik nitelikleri.
+
+## Structure / Proje Yapısı
 
 ```text
 beyond-prototype-skill/
